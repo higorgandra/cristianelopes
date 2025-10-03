@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristiane Lopes - Loja de Bordados e Artesanais</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Ícones (Feather Icons) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Estilos personalizados */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfaf7; /* Um tom de branco aconchegante */
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1595333219463-220b22933393?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .cart-item-enter {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Cabeçalho -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-amber-900 tracking-wider">Fios de Arte</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#produtos" class="text-gray-600 hover:text-amber-800 transition-colors">Produtos</a>
+                <a href="#sobre" class="text-gray-600 hover:text-amber-800 transition-colors">Sobre Nós</a>
+                <a href="#contato" class="text-gray-600 hover:text-amber-800 transition-colors">Contato</a>
+            </nav>
+            <div class="flex items-center">
+                <button onclick="toggleCart()" class="relative text-gray-600 hover:text-amber-800 transition-colors">
+                    <i data-feather="shopping-cart"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Hero -->
+        <section class="hero-bg text-white">
+            <div class="bg-black/40">
+                <div class="container mx-auto px-6 py-32 text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">A Beleza do Feito à Mão</h1>
+                    <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Cada peça conta uma história, bordada com carinho e dedicação.</p>
+                    <a href="#produtos" class="bg-amber-800 hover:bg-amber-900 text-white font-bold py-3 px-8 rounded-full transition-transform duration-300 transform hover:scale-105">Ver Coleção</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="produtos" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-amber-900 mb-12">Nossas Criações</h2>
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Produtos serão inseridos aqui pelo JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre Nós -->
+        <section id="sobre" class="bg-amber-50 py-20">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1620638792035-231a934337a7?q=80&w=1887&auto=format&fit=crop" alt="Artesã bordando" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-amber-900 mb-4">Nossa História, Nossas Mãos</h2>
+                    <p class="mb-4 text-gray-700">A Fios de Arte nasceu do amor pela tradição e pela arte de criar com as próprias mãos. Cada bordado é uma peça de um quebra-cabeça que forma a nossa identidade, resgatando técnicas ancestrais e aplicando um olhar contemporâneo.</p>
+                    <p class="text-gray-700">Utilizamos materiais de alta qualidade e dedicamos horas de trabalho minucioso para que você receba em casa não apenas um produto, mas uma obra de arte carregada de afeto e significado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <footer id="contato" class="bg-gray-800 text-white py-12">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-2xl font-bold mb-4">Entre em Contato</h3>
+                <p class="mb-6">Adoraríamos ouvir de você! Siga-nos nas redes sociais.</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="hover:text-amber-400"><i data-feather="instagram"></i></a>
+                    <a href="#" class="hover:text-amber-400"><i data-feather="facebook"></i></a>
+                    <a href="#" class="hover:text-amber-400"><i data-feather="mail"></i></a>
+                </div>
+                <p class="mt-8 text-sm text-gray-400">&copy; 2025 Fios de Arte. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Carrinho de Compras Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden" onclick="toggleCart()">
+        <div class="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-xl flex flex-col" onclick="event.stopPropagation()">
+            <!-- Cabeçalho do Carrinho -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-xl font-bold text-amber-900">Seu Carrinho</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-800">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+
+            <!-- Itens do Carrinho -->
+            <div id="cart-items" class="flex-grow p-6 overflow-y-auto">
+                <!-- Itens serão inseridos aqui -->
+                 <p id="empty-cart-message" class="text-gray-500 text-center">Seu carrinho está vazio.</p>
+            </div>
+
+            <!-- Rodapé do Carrinho -->
+            <div class="p-6 border-t bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold text-amber-900">R$ 0,00</span>
+                </div>
+                <button class="w-full bg-amber-800 hover:bg-amber-900 text-white font-bold py-3 px-6 rounded-lg transition-colors">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Dados dos Produtos ---
+        const products = [
+            { id: 1, name: 'Bastidor Floral Sol', price: 89.90, image: 'https://images.unsplash.com/photo-1611082538411-a82084b6f10e?q=80&w=1887&auto=format&fit=crop', description: 'Bordado livre em algodão cru.' },
+            { id: 2, name: 'Flâmula Montanhas', price: 75.50, image: 'https://images.unsplash.com/photo-1601309539472-520e145f4b3e?q=80&w=1887&auto=format&fit=crop', description: 'Decoração de parede com paisagem.' },
+            { id: 3, name: 'Colar Bordado Rosa', price: 59.90, image: 'https://images.unsplash.com/photo-1634193563363-b8d39a19c5b4?q=80&w=1887&auto=format&fit=crop', description: 'Mini bordado em pingente de madeira.' },
+            { id: 4, name: 'Kit Bordado Iniciante', price: 120.00, image: 'https://images.unsplash.com/photo-1595333219463-220b22933393?q=80&w=1887&auto=format&fit=crop', description: 'Tudo que você precisa para começar.' },
+            { id: 5, name: 'Bordado Constelação', price: 95.00, image: 'https://images.unsplash.com/photo-1634193563346-a45a6c1a8f94?q=80&w=1887&auto=format&fit=crop', description: 'Seu signo do zodíaco bordado.' },
+            { id: 6, name: 'Toalha de Chá Bordada', price: 150.00, image: 'https://images.unsplash.com/photo-1620638792035-231a934337a7?q=80&w=1887&auto=format&fit=crop', description: 'Detalhes delicados para sua mesa.' },
+            { id: 7, name: 'Marcador de Página Gato', price: 35.00, image: 'https://images.unsplash.com/photo-1597330277254-29b39f1e186e?q=80&w=1887&auto=format&fit=crop', description: 'Para os amantes de livros e felinos.' },
+            { id: 8, name: 'Bolsa Ecobag Bordada', price: 110.00, image: 'https://images.unsplash.com/photo-1595461234732-2a4537c35a82?q=80&w=1887&auto=format&fit=crop', description: 'Leve arte com você por onde for.' },
+        ];
+
+        // --- Lógica do Carrinho ---
+        let cart = [];
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartDisplay();
+            feather.replace(); // Ativar ícones
+        });
+        
+        // Renderizar produtos na página
+        function renderProducts() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button onclick="addToCart(${product.id})" class="bg-amber-800 text-white py-2 px-6 rounded-full transform hover:scale-105 transition-transform">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold truncate">${product.name}</h3>
+                        <p class="text-gray-500 text-sm mb-3">${product.description}</p>
+                        <p class="text-xl font-bold text-amber-800">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Adicionar item ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            showCart();
+        }
+
+        // Remover item do carrinho
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        // Atualizar a exibição do carrinho
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p id="empty-cart-message" class="text-gray-500 text-center">Seu carrinho está vazio.</p>`;
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 mb-4 p-2 rounded-lg bg-gray-50 cart-item-enter">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-md">
+                        <div class="flex-grow">
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-sm text-gray-500">Qtd: ${item.quantity}</p>
+                            <p class="font-bold text-amber-800">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                            <i data-feather="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `).join('');
+                feather.replace(); // Atualiza os ícones de lixeira
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        
+        // Funções para mostrar/esconder o modal do carrinho
+        const cartModal = document.getElementById('cart-modal');
+        function toggleCart() {
+            cartModal.classList.toggle('hidden');
+        }
+        function showCart() {
+            cartModal.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
+
